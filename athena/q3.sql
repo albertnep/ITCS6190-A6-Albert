@@ -5,8 +5,8 @@ SELECT borough, pickup_hour, trips
 FROM (
   SELECT borough, pickup_hour, COUNT(*) AS trips,
          ROW_NUMBER() OVER (PARTITION BY borough ORDER BY COUNT(*) DESC, pickup_hour ASC) AS rn
-  FROM trips
-  WHERE pickup_date = '2026-09-DD'
+  FROM "ridecity_db "."trips"
+  WHERE pickup_date = '2026-09-28'
   GROUP BY borough, pickup_hour
 ) t
 WHERE rn = 1
